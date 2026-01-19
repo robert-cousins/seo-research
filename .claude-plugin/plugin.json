@@ -1,0 +1,10 @@
+{
+  "name": "seo-research",
+  "version": "0.1.0",
+  "description": "Comprehensive SEO keyword research and analysis using DataForSEO API v3",
+  "author": {
+    "name": "Robert",
+    "email": ""
+  },
+  "keywords": ["seo", "keywords", "serp", "backlinks", "dataforseo", "analytics"]
+}

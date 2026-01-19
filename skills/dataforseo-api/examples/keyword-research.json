@@ -1,0 +1,323 @@
+{
+  "description": "Example keyword research request and response for DataForSEO API",
+  "endpoint": "POST https://api.dataforseo.com/v3/keywords_data/google/search_volume/live",
+
+  "request": {
+    "headers": {
+      "Authorization": "Basic <base64_encoded_credentials>",
+      "Content-Type": "application/json"
+    },
+    "body": [{
+      "keywords": [
+        "seo tools",
+        "keyword research",
+        "backlink analysis",
+        "serp tracker"
+      ],
+      "location_code": 2840,
+      "language_code": "en",
+      "search_partners": false
+    }]
+  },
+
+  "response": {
+    "version": "0.1.20220819",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "0.1234 sec.",
+    "cost": 0.004,
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "tasks": [{
+      "id": "08281521-1535-0216-0000-77aecbe3a7b0",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "0.1089 sec.",
+      "cost": 0.004,
+      "result_count": 4,
+      "path": [
+        "v3",
+        "keywords_data",
+        "google",
+        "search_volume",
+        "live"
+      ],
+      "data": {
+        "api": "keywords_data",
+        "function": "search_volume",
+        "se": "google",
+        "keywords": [
+          "seo tools",
+          "keyword research",
+          "backlink analysis",
+          "serp tracker"
+        ],
+        "location_code": 2840,
+        "language_code": "en"
+      },
+      "result": [{
+        "keyword": "seo tools",
+        "location_code": 2840,
+        "language_code": "en",
+        "search_partners": false,
+        "competition": 0.89,
+        "competition_level": "HIGH",
+        "cpc": 12.45,
+        "search_volume": 49500,
+        "low_top_of_page_bid": 8.32,
+        "high_top_of_page_bid": 18.76,
+        "categories": [
+          10182
+        ],
+        "monthly_searches": [{
+          "year": 2024,
+          "month": 1,
+          "search_volume": 49500
+        }, {
+          "year": 2023,
+          "month": 12,
+          "search_volume": 45400
+        }, {
+          "year": 2023,
+          "month": 11,
+          "search_volume": 47200
+        }, {
+          "year": 2023,
+          "month": 10,
+          "search_volume": 48300
+        }, {
+          "year": 2023,
+          "month": 9,
+          "search_volume": 46800
+        }, {
+          "year": 2023,
+          "month": 8,
+          "search_volume": 44500
+        }, {
+          "year": 2023,
+          "month": 7,
+          "search_volume": 43100
+        }, {
+          "year": 2023,
+          "month": 6,
+          "search_volume": 45600
+        }, {
+          "year": 2023,
+          "month": 5,
+          "search_volume": 47900
+        }, {
+          "year": 2023,
+          "month": 4,
+          "search_volume": 49100
+        }, {
+          "year": 2023,
+          "month": 3,
+          "search_volume": 50200
+        }, {
+          "year": 2023,
+          "month": 2,
+          "search_volume": 48700
+        }]
+      }, {
+        "keyword": "keyword research",
+        "location_code": 2840,
+        "language_code": "en",
+        "search_partners": false,
+        "competition": 0.76,
+        "competition_level": "HIGH",
+        "cpc": 8.92,
+        "search_volume": 22200,
+        "low_top_of_page_bid": 5.43,
+        "high_top_of_page_bid": 14.21,
+        "categories": [
+          10182
+        ],
+        "monthly_searches": [{
+          "year": 2024,
+          "month": 1,
+          "search_volume": 22200
+        }, {
+          "year": 2023,
+          "month": 12,
+          "search_volume": 21800
+        }, {
+          "year": 2023,
+          "month": 11,
+          "search_volume": 20500
+        }, {
+          "year": 2023,
+          "month": 10,
+          "search_volume": 21900
+        }, {
+          "year": 2023,
+          "month": 9,
+          "search_volume": 22400
+        }, {
+          "year": 2023,
+          "month": 8,
+          "search_volume": 20100
+        }, {
+          "year": 2023,
+          "month": 7,
+          "search_volume": 19800
+        }, {
+          "year": 2023,
+          "month": 6,
+          "search_volume": 21300
+        }, {
+          "year": 2023,
+          "month": 5,
+          "search_volume": 23100
+        }, {
+          "year": 2023,
+          "month": 4,
+          "search_volume": 22700
+        }, {
+          "year": 2023,
+          "month": 3,
+          "search_volume": 23800
+        }, {
+          "year": 2023,
+          "month": 2,
+          "search_volume": 22200
+        }]
+      }, {
+        "keyword": "backlink analysis",
+        "location_code": 2840,
+        "language_code": "en",
+        "search_partners": false,
+        "competition": 0.42,
+        "competition_level": "MEDIUM",
+        "cpc": 6.78,
+        "search_volume": 3600,
+        "low_top_of_page_bid": 3.21,
+        "high_top_of_page_bid": 10.45,
+        "categories": [
+          10182
+        ],
+        "monthly_searches": [{
+          "year": 2024,
+          "month": 1,
+          "search_volume": 3600
+        }, {
+          "year": 2023,
+          "month": 12,
+          "search_volume": 3500
+        }, {
+          "year": 2023,
+          "month": 11,
+          "search_volume": 3400
+        }, {
+          "year": 2023,
+          "month": 10,
+          "search_volume": 3550
+        }, {
+          "year": 2023,
+          "month": 9,
+          "search_volume": 3650
+        }, {
+          "year": 2023,
+          "month": 8,
+          "search_volume": 3300
+        }, {
+          "year": 2023,
+          "month": 7,
+          "search_volume": 3200
+        }, {
+          "year": 2023,
+          "month": 6,
+          "search_volume": 3450
+        }, {
+          "year": 2023,
+          "month": 5,
+          "search_volume": 3700
+        }, {
+          "year": 2023,
+          "month": 4,
+          "search_volume": 3600
+        }, {
+          "year": 2023,
+          "month": 3,
+          "search_volume": 3800
+        }, {
+          "year": 2023,
+          "month": 2,
+          "search_volume": 3500
+        }]
+      }, {
+        "keyword": "serp tracker",
+        "location_code": 2840,
+        "language_code": "en",
+        "search_partners": false,
+        "competition": 0.68,
+        "competition_level": "MEDIUM",
+        "cpc": 11.23,
+        "search_volume": 1900,
+        "low_top_of_page_bid": 7.89,
+        "high_top_of_page_bid": 16.54,
+        "categories": [
+          10182
+        ],
+        "monthly_searches": [{
+          "year": 2024,
+          "month": 1,
+          "search_volume": 1900
+        }, {
+          "year": 2023,
+          "month": 12,
+          "search_volume": 1850
+        }, {
+          "year": 2023,
+          "month": 11,
+          "search_volume": 1800
+        }, {
+          "year": 2023,
+          "month": 10,
+          "search_volume": 1920
+        }, {
+          "year": 2023,
+          "month": 9,
+          "search_volume": 1950
+        }, {
+          "year": 2023,
+          "month": 8,
+          "search_volume": 1780
+        }, {
+          "year": 2023,
+          "month": 7,
+          "search_volume": 1720
+        }, {
+          "year": 2023,
+          "month": 6,
+          "search_volume": 1840
+        }, {
+          "year": 2023,
+          "month": 5,
+          "search_volume": 1990
+        }, {
+          "year": 2023,
+          "month": 4,
+          "search_volume": 1930
+        }, {
+          "year": 2023,
+          "month": 3,
+          "search_volume": 2010
+        }, {
+          "year": 2023,
+          "month": 2,
+          "search_volume": 1880
+        }]
+      }]
+    }]
+  },
+
+  "notes": {
+    "cost": "This request cost $0.004 (4 keywords × $0.001 each)",
+    "search_volume": "Current monthly search volume for the keyword",
+    "competition": "Value from 0.0 (low) to 1.0 (high competition)",
+    "cpc": "Cost per click in USD for Google Ads",
+    "monthly_searches": "Historical search volume data for past 12 months",
+    "location_code_2840": "United States",
+    "language_code_en": "English"
+  }
+}

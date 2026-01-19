@@ -1,0 +1,480 @@
+#!/usr/bin/env node
+/* eslint-disable no-console */
+
+import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+
+/**
+ * DataForSEO MCP Server
+ * Provides SEO research capabilities through DataForSEO API v3
+ */
+
+const API_BASE_URL = "https://api.dataforseo.com/v3";
+const CACHE_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
+const MAX_RETRIES = 3;
+
+// In-memory cache
+const cache = new Map();
+
+// Get credentials from environment variables
+const DATAFORSEO_LOGIN = process.env.DATAFORSEO_LOGIN;
+const DATAFORSEO_PASSWORD = process.env.DATAFORSEO_PASSWORD;
+
+// Use global fetch when available (Node 18+). If not, require node-fetch dynamically.
+const fetchFn =
+  typeof fetch !== "undefined"
+    ? fetch
+    : (await import("node-fetch")).default;
+
+/**
+ * Sleep utility for retry backoff
+ */
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * Create authentication header
+ */
+function getAuthHeader() {
+  if (!DATAFORSEO_LOGIN || !DATAFORSEO_PASSWORD) {
+    // Note: MCP servers generally shouldn't reference slash-commands like /seo:setup
+    throw new Error(
+      "DataForSEO credentials not configured. Set DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD environment variables."
+    );
+  }
+  const auth = Buffer.from(`${DATAFORSEO_LOGIN}:${DATAFORSEO_PASSWORD}`).toString("base64");
+  return { Authorization: `Basic ${auth}` };
+}
+
+/**
+ * Make API request with retry logic
+ */
+async function apiRequest(endpoint, payload, retries = 0) {
+  const url = `${API_BASE_URL}${endpoint}`;
+
+  try {
+    const response = await fetchFn(url, {
+      method: "POST",
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await response.json().catch(() => null);
+
+    // If we couldn't parse JSON, treat as retryable (transient)
+    if (!data) {
+      if (retries < MAX_RETRIES) {
+        const delay = Math.pow(2, retries) * 1000;
+        await sleep(delay);
+        return apiRequest(endpoint, payload, retries + 1);
+      }
+      throw new Error(`DataForSEO API: Non-JSON response from ${endpoint}`);
+    }
+
+    // Success
+    if (data.status_code === 20000) return data;
+
+    // Retryable API errors (you can tune this list based on DataForSEO docs)
+    const retryable = new Set([40300, 50000, 50100]);
+    if (retryable.has(data.status_code) && retries < MAX_RETRIES) {
+      const delay = Math.pow(2, retries) * 1000;
+      await sleep(delay);
+      return apiRequest(endpoint, payload, retries + 1);
+    }
+
+    // Non-retryable
+    throw new Error(`DataForSEO API error ${data.status_code}: ${data.status_message}`);
+  } catch (error) {
+    // Network / transient fetch error → retry
+    if (retries < MAX_RETRIES) {
+      const delay = Math.pow(2, retries) * 1000;
+      await sleep(delay);
+      return apiRequest(endpoint, payload, retries + 1);
+    }
+    throw error;
+  }
+}
+
+/**
+ * Get from cache or fetch
+ */
+async function cachedRequest(cacheKey, fetcher) {
+  const cached = cache.get(cacheKey);
+  if (cached && Date.now() - cached.timestamp < CACHE_DURATION_MS) {
+    return { ...cached.data, _cached: true };
+  }
+
+  const data = await fetcher();
+  cache.set(cacheKey, { data, timestamp: Date.now() });
+  return { ...data, _cached: false };
+}
+
+/**
+ * Tool: Validate DataForSEO credentials
+ */
+async function validateCredentials() {
+  try {
+    const response = await fetchFn(`${API_BASE_URL}/appendix/user_data`, {
+      method: "GET",
+      headers: getAuthHeader(),
+    });
+
+    const data = await response.json().catch(() => null);
+    if (!data) return { valid: false, message: "Non-JSON response from user_data endpoint" };
+
+    if (data.status_code === 20000 && data.tasks && data.tasks[0]) {
+      const task = data.tasks[0];
+      const result0 = task.result?.[0] ?? {};
+      return {
+        valid: true,
+        login: result0.login || DATAFORSEO_LOGIN,
+        balance: result0.balance || 0,
+        message: "Credentials validated successfully",
+      };
+    }
+
+    return { valid: false, message: data.status_message || "Validation failed" };
+  } catch (error) {
+    return { valid: false, message: error?.message || String(error) };
+  }
+}
+
+/**
+ * Tool: Research keywords
+ */
+async function researchKeywords(args = {}) {
+  const {
+    keywords,
+    location_code = 2840,
+    language_code = "en",
+    search_engine = "google",
+  } = args;
+
+  if (!Array.isArray(keywords) || keywords.length === 0) {
+    throw new Error("keywords must be a non-empty array of strings");
+  }
+
+  const cacheKey = `keywords_${search_engine}_${JSON.stringify(keywords)}_${location_code}_${language_code}`;
+
+  return cachedRequest(cacheKey, async () => {
+    const endpoint = `/keywords_data/${search_engine}/search_volume/live`;
+    const payload = [
+      {
+        keywords,
+        location_code,
+        language_code,
+      },
+    ];
+
+    const response = await apiRequest(endpoint, payload);
+    const task0 = response.tasks?.[0] ?? {};
+    return {
+      keywords: task0.result || [],
+      cost: task0.cost || 0,
+    };
+  });
+}
+
+/**
+ * Tool: Analyze SERP
+ */
+async function analyzeSERP(args = {}) {
+  const {
+    keyword,
+    location_code = 2840,
+    language_code = "en",
+    search_engine = "google",
+    device = "desktop",
+    depth = 10,
+  } = args;
+
+  if (!keyword || typeof keyword !== "string") {
+    throw new Error("keyword is required (string)");
+  }
+
+  const cacheKey = `serp_${search_engine}_${keyword}_${location_code}_${language_code}_${device}_${depth}`;
+
+  return cachedRequest(cacheKey, async () => {
+    const endpoint = `/serp/${search_engine}/live/advanced`;
+    const payload = [
+      {
+        keyword,
+        location_code,
+        language_code,
+        device,
+        depth,
+      },
+    ];
+
+    const response = await apiRequest(endpoint, payload);
+    const task0 = response.tasks?.[0] ?? {};
+    return {
+      serp_data: task0.result?.[0] || {},
+      cost: task0.cost || 0,
+    };
+  });
+}
+
+/**
+ * Tool: Get backlinks
+ */
+async function getBacklinks(args = {}) {
+  const {
+    target,
+    mode = "one_per_domain",
+    limit = 50,
+    backlinks_status_type = "live",
+    filters = [["dofollow", "=", true], "and", ["domain_from_rank", ">", 10]],
+    order_by = ["rank,desc"],
+  } = args;
+
+  if (!target || typeof target !== "string") {
+    throw new Error("target domain or URL is required (string)");
+  }
+
+  const cacheKey = `backlinks_${target}_${mode}_${limit}`;
+
+  return cachedRequest(cacheKey, async () => {
+    const endpoint = "/backlinks/backlinks/live";
+    const payload = [
+      {
+        target,
+        mode,
+        limit,
+        backlinks_status_type,
+        filters,
+        order_by,
+      },
+    ];
+
+    const response = await apiRequest(endpoint, payload);
+    const task0 = response.tasks?.[0] ?? {};
+    return {
+      backlinks: task0.result?.[0] || {},
+      cost: task0.cost || 0,
+    };
+  });
+}
+
+/**
+ * Tool: Competitor keywords
+ */
+async function competitorKeywords(args = {}) {
+  const {
+    target,
+    location_code = 2840,
+    language_code = "en",
+    search_engine = "google",
+    limit = 100,
+    filters = [["search_volume", ">", 100]],
+    order_by = ["search_volume,desc"],
+  } = args;
+
+  if (!target || typeof target !== "string") {
+    throw new Error("target domain is required (string)");
+  }
+
+  const cacheKey = `competitor_${search_engine}_${target}_${location_code}_${language_code}_${limit}`;
+
+  return cachedRequest(cacheKey, async () => {
+    const endpoint = `/keywords_data/${search_engine}/keywords_for_site/live`;
+    const payload = [
+      {
+        target,
+        location_code,
+        language_code,
+        limit,
+        filters,
+        order_by,
+        include_serp_info: true,
+      },
+    ];
+
+    const response = await apiRequest(endpoint, payload);
+    const task0 = response.tasks?.[0] ?? {};
+    const result = task0.result || [];
+    return {
+      keywords: result,
+      total_count: Array.isArray(result) ? result.length : 0,
+      cost: task0.cost || 0,
+    };
+  });
+}
+
+/**
+ * MCP Server Setup
+ */
+const server = new Server(
+  { name: "dataforseo", version: "0.1.0" },
+  { capabilities: { tools: {} } }
+);
+
+/**
+ * List available tools
+ */
+server.setRequestHandler(ListToolsRequestSchema, async () => {
+  const baseObjectSchema = {
+    type: "object",
+    additionalProperties: false,
+  };
+
+  return {
+    tools: [
+      {
+        name: "dataforseo_validate_credentials",
+        description: "Validate DataForSEO API credentials and check account balance",
+        inputSchema: { ...baseObjectSchema, properties: {}, required: [] },
+      },
+      {
+        name: "dataforseo_research_keywords",
+        description: "Research keywords with search volume, competition, CPC, and trend data",
+        inputSchema: {
+          ...baseObjectSchema,
+          properties: {
+            keywords: { type: "array", items: { type: "string" }, description: "Array of keywords to research" },
+            location_code: { type: "number", description: "Location code (default: 2840 for USA)" },
+            language_code: { type: "string", description: "Language code (default: en)" },
+            search_engine: {
+              type: "string",
+              description: "Search engine (default: google)",
+              enum: ["google", "bing", "yahoo"],
+            },
+          },
+          required: ["keywords"],
+        },
+      },
+      {
+        name: "dataforseo_analyze_serp",
+        description: "Analyze search engine results pages for target queries",
+        inputSchema: {
+          ...baseObjectSchema,
+          properties: {
+            keyword: { type: "string", description: "Search query to analyze" },
+            location_code: { type: "number", description: "Location code (default: 2840 for USA)" },
+            language_code: { type: "string", description: "Language code (default: en)" },
+            search_engine: {
+              type: "string",
+              description: "Search engine (default: google)",
+              enum: ["google", "bing", "yahoo"],
+            },
+            device: { type: "string", description: "Device type (default: desktop)", enum: ["desktop", "mobile"] },
+            depth: { type: "number", description: "Number of results to analyze (default: 10)" },
+          },
+          required: ["keyword"],
+        },
+      },
+      {
+        name: "dataforseo_get_backlinks",
+        description: "Get backlink profile for a domain or URL",
+        inputSchema: {
+          ...baseObjectSchema,
+          properties: {
+            target: { type: "string", description: "Target domain or URL to analyze" },
+            mode: {
+              type: "string",
+              description: "Backlink mode (default: one_per_domain)",
+              enum: ["as_is", "one_per_domain", "one_per_anchor"],
+            },
+            limit: { type: "number", description: "Maximum number of backlinks to return (default: 50)" },
+            backlinks_status_type: { type: "string", description: "Status type (default: live)", enum: ["live", "lost", "all"] },
+          },
+          required: ["target"],
+        },
+      },
+      {
+        name: "dataforseo_competitor_keywords",
+        description: "Find keywords that a competitor domain ranks for",
+        inputSchema: {
+          ...baseObjectSchema,
+          properties: {
+            target: { type: "string", description: "Competitor domain to analyze" },
+            location_code: { type: "number", description: "Location code (default: 2840 for USA)" },
+            language_code: { type: "string", description: "Language code (default: en)" },
+            search_engine: {
+              type: "string",
+              description: "Search engine (default: google)",
+              enum: ["google", "bing", "yahoo"],
+            },
+            limit: { type: "number", description: "Maximum keywords to return (default: 100)" },
+          },
+          required: ["target"],
+        },
+      },
+    ],
+  };
+});
+
+/**
+ * Handle tool calls
+ */
+server.setRequestHandler(CallToolRequestSchema, async (request) => {
+  const toolName = request.params?.name;
+  const args = request.params?.arguments ?? {}; // IMPORTANT: default args
+
+  try {
+    let result;
+
+    switch (toolName) {
+      case "dataforseo_validate_credentials":
+        result = await validateCredentials();
+        break;
+      case "dataforseo_research_keywords":
+        result = await researchKeywords(args);
+        break;
+      case "dataforseo_analyze_serp":
+        result = await analyzeSERP(args);
+        break;
+      case "dataforseo_get_backlinks":
+        result = await getBacklinks(args);
+        break;
+      case "dataforseo_competitor_keywords":
+        result = await competitorKeywords(args);
+        break;
+      default:
+        // Some clients expect unknown tools to be a protocol error (-32601),
+        // but returning isError is still widely tolerated.
+        throw new Error(`Unknown tool: ${toolName}`);
+    }
+
+    return {
+      content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+    };
+  } catch (error) {
+    return {
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify(
+            {
+              error: error?.message || String(error),
+            },
+            null,
+            2
+          ),
+        },
+      ],
+      isError: true,
+    };
+  }
+});
+
+/**
+ * Start server
+ */
+async function main() {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+
+  // MCP servers should log to stderr, not stdout (stdio transport uses stdout for protocol)
+  console.error("DataForSEO MCP server running on stdio");
+}
+
+main().catch((error) => {
+  console.error("Server error:", error);
+  process.exit(1);
+});

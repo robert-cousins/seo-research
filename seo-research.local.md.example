@@ -1,0 +1,64 @@
+---
+# Search engine defaults
+default_search_engine: "google"  # Options: google, bing, yahoo
+default_location_code: 2840      # 2840 = United States (see DataForSEO docs for other codes)
+default_language: "en"           # ISO 639-1 language code
+default_results_limit: 10        # Number of results to fetch
+
+# Output configuration
+output_directory: ".claude/seo-data"  # Where to save JSON analysis files
+
+# Automated analysis settings (for PostToolUse hook)
+auto_analyze_patterns:
+  - "content/**/*.md"
+  - "blog/**/*.md"
+  - "pages/**/*.md"
+  # - "docs/**/*.html"  # Uncomment to include HTML files
+  # Set to [] to disable automatic analysis
+
+# Advanced settings
+cache_duration_hours: 24         # How long to cache API responses
+---
+
+# SEO Research Plugin Configuration
+
+This file configures plugin preferences for your project.
+
+## API Credentials
+
+**Credentials are NOT stored in this file.** Set them as environment variables:
+
+```bash
+# Add to your ~/.bashrc, ~/.zshrc, or equivalent
+export DATAFORSEO_LOGIN="your-login-email"
+export DATAFORSEO_PASSWORD="your-api-password"
+```
+
+Then restart Claude Code.
+
+## Getting API Credentials
+
+1. Sign up at https://dataforseo.com/
+2. Navigate to your dashboard at https://app.dataforseo.com/
+3. Find your API login (email) and password
+4. Set them as environment variables (see above)
+
+## Location Codes
+
+Common location codes for the `default_location_code` setting:
+
+- 2840 - United States
+- 2826 - United Kingdom
+- 2124 - Canada
+- 2036 - Australia
+- 2276 - Germany
+- 2250 - France
+- 2724 - Spain
+
+Find more codes at: https://docs.dataforseo.com/v3/appendix/locations/
+
+## Usage
+
+Copy this file to `.claude/seo-research.local.md` in your project root.
+
+**Note**: This file is already in .gitignore and safe to customize per project.

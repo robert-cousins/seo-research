@@ -1,0 +1,207 @@
+{
+  "description": "Example SERP analysis request and response for DataForSEO API",
+  "endpoint": "POST https://api.dataforseo.com/v3/serp/google/live/advanced",
+
+  "request": {
+    "headers": {
+      "Authorization": "Basic <base64_encoded_credentials>",
+      "Content-Type": "application/json"
+    },
+    "body": [{
+      "keyword": "best seo tools 2024",
+      "location_code": 2840,
+      "language_code": "en",
+      "device": "desktop",
+      "depth": 10
+    }]
+  },
+
+  "response": {
+    "version": "0.1.20220819",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "0.2156 sec.",
+    "cost": 0.003,
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "tasks": [{
+      "id": "08281521-1535-0216-0000-88becbe3a7b1",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "0.1989 sec.",
+      "cost": 0.003,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "serp",
+        "google",
+        "live",
+        "advanced"
+      ],
+      "data": {
+        "api": "serp",
+        "function": "live",
+        "se": "google",
+        "keyword": "best seo tools 2024",
+        "location_code": 2840,
+        "language_code": "en",
+        "device": "desktop",
+        "depth": 10
+      },
+      "result": [{
+        "keyword": "best seo tools 2024",
+        "type": "serp",
+        "se_domain": "google.com",
+        "location_code": 2840,
+        "language_code": "en",
+        "check_url": "https://www.google.com/search?q=best+seo+tools+2024",
+        "datetime": "2024-01-13 10:30:45 +00:00",
+        "spell": null,
+        "refinement_chips": null,
+        "item_types": [
+          "organic",
+          "people_also_ask",
+          "related_searches"
+        ],
+        "se_results_count": 145000000,
+        "items_count": 13,
+        "items": [{
+          "type": "organic",
+          "rank_group": 1,
+          "rank_absolute": 1,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[6]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]",
+          "domain": "ahrefs.com",
+          "title": "Best SEO Tools 2024: Top Software for Search Optimization",
+          "url": "https://ahrefs.com/blog/seo-tools/",
+          "breadcrumb": "https://ahrefs.com › Blog › SEO",
+          "is_image": false,
+          "is_video": false,
+          "is_featured_snippet": false,
+          "is_malicious": false,
+          "description": "Discover the best SEO tools for 2024. Our comprehensive guide covers keyword research, backlink analysis, rank tracking, and technical SEO tools.",
+          "pre_snippet": null,
+          "extended_snippet": null,
+          "amp_version": false,
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.8,
+            "votes_count": 234,
+            "rating_max": 5
+          },
+          "highlighted": [
+            "best",
+            "SEO tools",
+            "2024"
+          ],
+          "links": null,
+          "about_this_result": null
+        }, {
+          "type": "organic",
+          "rank_group": 2,
+          "rank_absolute": 2,
+          "position": "left",
+          "domain": "semrush.com",
+          "title": "Top 15 SEO Tools You Need in 2024 | Semrush",
+          "url": "https://www.semrush.com/blog/seo-tools/",
+          "breadcrumb": "https://www.semrush.com › Blog",
+          "is_image": false,
+          "is_video": false,
+          "description": "Explore the top SEO tools for 2024 including all-in-one platforms, keyword research tools, and technical SEO solutions.",
+          "highlighted": [
+            "SEO Tools",
+            "2024"
+          ]
+        }, {
+          "type": "people_also_ask",
+          "rank_group": 3,
+          "rank_absolute": 3,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[6]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]",
+          "items": [{
+            "type": "people_also_ask_element",
+            "title": "What is the best free SEO tool?",
+            "xpath": "/html[1]/body[1]/div[6]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[1]",
+            "expanded_element": [{
+              "type": "people_also_ask_expanded_element",
+              "description": "Google Search Console is widely regarded as the best free SEO tool...",
+              "url": "https://blog.hubspot.com/marketing/free-seo-tools",
+              "domain": "blog.hubspot.com",
+              "title": "10 Best Free SEO Tools - HubSpot Blog"
+            }]
+          }, {
+            "type": "people_also_ask_element",
+            "title": "Is SEMrush better than Ahrefs?",
+            "xpath": "/html[1]/body[1]/div[6]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[2]"
+          }, {
+            "type": "people_also_ask_element",
+            "title": "How much does SEO software cost?",
+            "xpath": "/html[1]/body[1]/div[6]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[3]"
+          }, {
+            "type": "people_also_ask_element",
+            "title": "What SEO tools do professionals use?",
+            "xpath": "/html[1]/body[1]/div[6]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[1]/div[3]/div[1]/div[4]"
+          }]
+        }, {
+          "type": "organic",
+          "rank_group": 4,
+          "rank_absolute": 4,
+          "position": "left",
+          "domain": "moz.com",
+          "title": "SEO Software & Tools 2024 - Moz",
+          "url": "https://moz.com/products",
+          "breadcrumb": "https://moz.com › Products",
+          "description": "Moz Pro is your all-in-one suite of SEO tools featuring keyword research, link building, site audits and page optimization insights.",
+          "highlighted": [
+            "SEO",
+            "Tools",
+            "2024"
+          ]
+        }, {
+          "type": "organic",
+          "rank_group": 5,
+          "rank_absolute": 5,
+          "position": "left",
+          "domain": "neilpatel.com",
+          "title": "Best SEO Tools for 2024: Free and Paid Options",
+          "url": "https://neilpatel.com/blog/seo-tools/",
+          "is_image": true,
+          "description": "A comprehensive list of the best SEO tools available in 2024, including both free and premium options for every budget."
+        }, {
+          "type": "related_searches",
+          "rank_group": 12,
+          "rank_absolute": 12,
+          "position": "left",
+          "xpath": "/html[1]/body[1]/div[6]/div[1]/div[13]/div[1]/div[2]/div[2]/div[1]/div[1]/div[12]",
+          "items": [{
+            "type": "related_search_element",
+            "title": "best free seo tools 2024",
+            "url": "https://www.google.com/search?q=best+free+seo+tools+2024"
+          }, {
+            "type": "related_search_element",
+            "title": "seo tools comparison 2024",
+            "url": "https://www.google.com/search?q=seo+tools+comparison+2024"
+          }, {
+            "type": "related_search_element",
+            "title": "top seo software 2024",
+            "url": "https://www.google.com/search?q=top+seo+software+2024"
+          }, {
+            "type": "related_search_element",
+            "title": "ahrefs vs semrush 2024",
+            "url": "https://www.google.com/search?q=ahrefs+vs+semrush+2024"
+          }]
+        }]
+      }]
+    }]
+  },
+
+  "notes": {
+    "cost": "This SERP request cost $0.003",
+    "item_types": "Types of SERP features found: organic, people_also_ask, related_searches",
+    "rank_absolute": "Position on the page (1 = top)",
+    "se_results_count": "Total results found by search engine (145 million)",
+    "people_also_ask": "Related questions that appear in Google's PAA box",
+    "related_searches": "Google's suggested related search queries",
+    "rating": "Star ratings when available (aggregated from reviews)"
+  }
+}
