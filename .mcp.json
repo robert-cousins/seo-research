@@ -1,0 +1,11 @@
+{
+  "dataforseo": {
+    "type": "stdio",
+    "command": "node",
+    "args": ["/home/robert/.claude/plugins/seo-research/mcp-server/index.js"],
+    "env": {
+      "DATAFORSEO_LOGIN": "${DATAFORSEO_LOGIN}",
+      "DATAFORSEO_PASSWORD": "${DATAFORSEO_PASSWORD}"
+    }
+  }
+}

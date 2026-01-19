@@ -1,0 +1,26 @@
+{
+  "name": "@seo-research/dataforseo-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for DataForSEO API v3 integration",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "node-fetch": "^3.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "dataforseo",
+    "seo",
+    "keywords",
+    "serp"
+  ],
+  "author": "",
+  "license": "MIT"
+}

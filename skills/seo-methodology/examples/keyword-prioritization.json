@@ -1,0 +1,226 @@
+{
+  "description": "Example keyword prioritization framework with scoring",
+  "methodology": "Score keywords on 1-10 scale across multiple criteria, apply weights, calculate priority score",
+
+  "scoring_criteria": {
+    "relevance": {
+      "weight": 3,
+      "description": "How well keyword aligns with business goals and content capabilities",
+      "scale": {
+        "10": "Perfect match - core business offering",
+        "7-9": "Strong match - related service/topic",
+        "4-6": "Moderate match - tangential relevance",
+        "1-3": "Weak match - loosely related"
+      }
+    },
+    "volume": {
+      "weight": 2,
+      "description": "Search volume tier",
+      "scale": {
+        "10": ">50,000 monthly searches",
+        "8-9": "10,000-50,000",
+        "6-7": "1,000-10,000",
+        "4-5": "100-1,000",
+        "1-3": "<100"
+      }
+    },
+    "difficulty": {
+      "weight": 2,
+      "description": "Competition level (inverted - lower difficulty = higher score)",
+      "scale": {
+        "10": "Very low competition (0.0-0.2)",
+        "7-9": "Low competition (0.2-0.4)",
+        "4-6": "Medium competition (0.4-0.6)",
+        "1-3": "High competition (0.6-1.0)"
+      }
+    },
+    "intent": {
+      "weight": 2,
+      "description": "Commercial value and conversion potential",
+      "scale": {
+        "10": "High commercial intent - transactional",
+        "7-9": "Commercial investigation",
+        "4-6": "Mixed intent",
+        "1-3": "Informational only"
+      }
+    },
+    "opportunity": {
+      "weight": 1,
+      "description": "Content gap or competitive weakness",
+      "scale": {
+        "10": "Major gap - weak competition",
+        "7-9": "Clear opportunity",
+        "4-6": "Some opportunity",
+        "1-3": "Saturated - strong competition"
+      }
+    }
+  },
+
+  "formula": "Priority Score = (Relevance × 3) + (Volume × 2) + ((10 - Difficulty) × 2) + (Intent × 2) + (Opportunity × 1)",
+
+  "example_keywords": [{
+    "keyword": "seo keyword research tool",
+    "search_volume": 8100,
+    "competition": 0.72,
+    "cpc": 15.43,
+    "intent_type": "commercial_investigation",
+    "scores": {
+      "relevance": 10,
+      "volume": 7,
+      "difficulty": 3,
+      "intent": 9,
+      "opportunity": 6
+    },
+    "calculation": {
+      "relevance_weighted": 30,
+      "volume_weighted": 14,
+      "difficulty_weighted": 14,
+      "intent_weighted": 18,
+      "opportunity_weighted": 6,
+      "total": 82
+    },
+    "priority": "HIGH",
+    "notes": "Perfect relevance, high commercial intent, manageable competition"
+  }, {
+    "keyword": "free keyword research tools",
+    "search_volume": 12100,
+    "competition": 0.45,
+    "cpc": 4.21,
+    "intent_type": "commercial_investigation",
+    "scores": {
+      "relevance": 9,
+      "volume": 8,
+      "difficulty": 6,
+      "intent": 7,
+      "opportunity": 8
+    },
+    "calculation": {
+      "relevance_weighted": 27,
+      "volume_weighted": 16,
+      "difficulty_weighted": 12,
+      "intent_weighted": 14,
+      "opportunity_weighted": 8,
+      "total": 77
+    },
+    "priority": "HIGH",
+    "notes": "High volume, moderate difficulty, good opportunity for comparison content"
+  }, {
+    "keyword": "how to do keyword research for seo",
+    "search_volume": 3600,
+    "competition": 0.38,
+    "cpc": 6.12,
+    "intent_type": "informational",
+    "scores": {
+      "relevance": 8,
+      "volume": 6,
+      "difficulty": 7,
+      "intent": 5,
+      "opportunity": 7
+    },
+    "calculation": {
+      "relevance_weighted": 24,
+      "volume_weighted": 12,
+      "difficulty_weighted": 14,
+      "intent_weighted": 10,
+      "opportunity_weighted": 7,
+      "total": 67
+    },
+    "priority": "MEDIUM",
+    "notes": "Educational content opportunity, easier to rank, builds authority"
+  }, {
+    "keyword": "best seo tools 2024",
+    "search_volume": 49500,
+    "competition": 0.89,
+    "cpc": 12.45,
+    "intent_type": "commercial_investigation",
+    "scores": {
+      "relevance": 9,
+      "volume": 10,
+      "difficulty": 2,
+      "intent": 9,
+      "opportunity": 3
+    },
+    "calculation": {
+      "relevance_weighted": 27,
+      "volume_weighted": 20,
+      "difficulty_weighted": 4,
+      "intent_weighted": 18,
+      "opportunity_weighted": 3,
+      "total": 72
+    },
+    "priority": "MEDIUM",
+    "notes": "Huge volume but very competitive, requires strong domain authority"
+  }, {
+    "keyword": "keyword research for local seo",
+    "search_volume": 720,
+    "competition": 0.31,
+    "cpc": 7.89,
+    "intent_type": "informational",
+    "scores": {
+      "relevance": 7,
+      "volume": 5,
+      "difficulty": 7,
+      "intent": 6,
+      "opportunity": 8
+    },
+    "calculation": {
+      "relevance_weighted": 21,
+      "volume_weighted": 10,
+      "difficulty_weighted": 14,
+      "intent_weighted": 12,
+      "opportunity_weighted": 8,
+      "total": 65
+    },
+    "priority": "MEDIUM",
+    "notes": "Niche opportunity, lower volume but specific audience"
+  }, {
+    "keyword": "seo",
+    "search_volume": 823000,
+    "competition": 0.95,
+    "cpc": 8.23,
+    "intent_type": "informational",
+    "scores": {
+      "relevance": 8,
+      "volume": 10,
+      "difficulty": 1,
+      "intent": 3,
+      "opportunity": 1
+    },
+    "calculation": {
+      "relevance_weighted": 24,
+      "volume_weighted": 20,
+      "difficulty_weighted": 2,
+      "intent_weighted": 6,
+      "opportunity_weighted": 1,
+      "total": 53
+    },
+    "priority": "LOW",
+    "notes": "Massive volume but extremely competitive, too broad, low conversion"
+  }],
+
+  "priority_tiers": {
+    "HIGH": {
+      "score_range": "75-100",
+      "action": "Prioritize for immediate content creation",
+      "characteristics": ["Strong relevance", "Good volume", "Reasonable difficulty", "Clear opportunity"]
+    },
+    "MEDIUM": {
+      "score_range": "50-74",
+      "action": "Add to content calendar for near-term",
+      "characteristics": ["Moderate scores across criteria", "Strategic value", "May require more resources"]
+    },
+    "LOW": {
+      "score_range": "0-49",
+      "action": "Defer or avoid",
+      "characteristics": ["Weak relevance", "Too competitive", "Limited opportunity", "Poor ROI expected"]
+    }
+  },
+
+  "usage_notes": [
+    "Adjust weights based on business goals (e.g., increase intent weight for e-commerce)",
+    "Customize scoring scales to match site authority (new sites: prioritize lower difficulty)",
+    "Re-evaluate quarterly as site authority grows",
+    "Batch similar-score keywords into content clusters",
+    "Consider creating variants of the framework for different content types"
+  ]
+}
