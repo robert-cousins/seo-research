@@ -1,0 +1,27 @@
+# API credentials and local settings
+.claude/*.local.md
+*.local.md
+
+# MCP server dependencies
+mcp-server/node_modules/
+mcp-server/package-lock.json
+
+# Output data files
+.claude/seo-data/
+seo-data/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Testing
+test-output/
+*.test.json
